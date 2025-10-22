@@ -5,9 +5,9 @@ import 'package:http_si_a/models/cat_model.dart';
 import 'package:http/http.dart' as http;  
 
 class CatService {
-    final String baseUrl = "https://catfact.ninja/breeds";
+    static final String baseUrl = "https://catfact.ninja/breeds";
 
-    Future<List<CatModel>> fetchCatData() async {
+    static Future<List<CatModel>> fetchCatData() async {
       final response = await http.get(Uri.parse(baseUrl));
       if(response.statusCode == 200){
         final data = jsonDecode(response.body);

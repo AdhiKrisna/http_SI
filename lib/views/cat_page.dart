@@ -1,31 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:http_si_a/models/cat_model.dart';
 import 'package:http_si_a/services/cat_service.dart';
 
-
-class CatPage extends StatefulWidget {
+class CatPage extends StatelessWidget {
   const CatPage({super.key});
-  @override
-  State<CatPage> createState() => _CatPageState();
-}
-
-class _CatPageState extends State<CatPage> {
-  final CatService catService = CatService();
-  late Future<List<CatModel>> cats;
-
-  @override
-  void initState() {
-    cats = catService.fetchCatData();
-    print(cats);
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Kucing")),
       body: FutureBuilder(
-        future: catService.fetchCatData(),
+        future: CatService.fetchCatData(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
